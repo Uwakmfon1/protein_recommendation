@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ProteinRecommendController;
+use App\Modules\MealRecommendations\Http\Controllers\MealRecommendationController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,6 +19,6 @@ Route::middleware('auth')->group(function () {
 });
 
 
-Route::post('/protein/recommend',[ProteinRecommendController::class,'proteinRecommend'])->name('protein.recommend');
+Route::post('/protein/recommend', [MealRecommendationController::class, 'recommend'])->name('protein.recommend');
 
 require __DIR__.'/auth.php';

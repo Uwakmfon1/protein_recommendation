@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Modules\FoodNutrition\Models;
+
+// Food — What is the food?
+// The Food model represents the actual food item in your application's catalogue.
+
+// For example:
+// id	name
+// 1	Rice
+// 2	Beans
+// 3	Egg
+
+// Think of this as your food catalogue.
+
+// A food record identifies a food. It doesn't necessarily contain all its nutritional information or indicate that someone has eaten it.  
+
+use Illuminate\Database\Eloquent\Model;
+use App\Modules\FoodNutrition\Models\FoodNutrition;
+class Food extends Model
+{
+    protected $guarded = [];
+
+    public function nutrition()
+    {
+        return $this->hasOne(FoodNutrition::class);
+    }
+}
