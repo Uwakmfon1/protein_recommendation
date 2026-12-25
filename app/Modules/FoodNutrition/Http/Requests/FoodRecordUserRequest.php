@@ -13,14 +13,16 @@ class FoodRecordUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        // return $this->user() !== null;
+        return true;
     }
 
     public function rules(): array
     {
         return [
+            'id'=> ['required'],
             // Filter records to a specific date (Y-m-d). Optional.
-            'date'       => ['nullable', 'date_format:Y-m-d'],
+            'date'       => ['required', 'date_format:Y-m-d'],
 
             // Filter records to a date range. Both must be supplied together.
             'date_from'  => ['nullable', 'date_format:Y-m-d', 'before_or_equal:date_to'],
