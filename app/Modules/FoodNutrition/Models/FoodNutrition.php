@@ -12,7 +12,15 @@ namespace App\Modules\FoodNutrition\Models;
 // 2 (Beans)	127	8.7g	22.8g	0.5g
 // 3 (Egg)	155	13g	1.1g	11g
 
-// These are illustrative values, not verified nutritional references.
+/**
+ * Nutritional composition per 100g of food.
+ *
+ * Measurement units:
+ * - calories: kcal
+ * - protein: grams (g)
+ * - carbohydrates: grams (g)
+ * - fat: grams (g)
+ */
 
 // The relationship is:
 // - Rice is a food.
