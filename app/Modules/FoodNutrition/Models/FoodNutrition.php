@@ -26,6 +26,7 @@ use App\Modules\FoodNutrition\Models\Food;
 
 class FoodNutrition extends Model
 {
+    protected $table = 'food_nutrition';
     protected $fillable = [
         'food_id',
         'calories',
@@ -33,7 +34,6 @@ class FoodNutrition extends Model
         'carbs',
         'fat'
     ];
-
     public function food()
     {
         return $this->belongsTo(Food::class);
