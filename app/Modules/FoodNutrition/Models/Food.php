@@ -19,7 +19,14 @@ use Illuminate\Database\Eloquent\Model;
 use App\Modules\FoodNutrition\Models\FoodNutrition;
 class Food extends Model
 {
+    protected $table = 'foods';
     protected $guarded = [];
+    protected $primaryKey = 'id';
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
 
     public function nutrition()
     {
