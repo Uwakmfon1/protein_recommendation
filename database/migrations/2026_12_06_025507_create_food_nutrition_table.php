@@ -14,10 +14,10 @@ return new class extends Migration
         Schema::create('food_nutrition', function (Blueprint $table) {
             $table->id();
             $table->foreignId('food_id')->unique()->constrained('foods')->cascadeOnDelete();
-            $table->decimal('calories', 8, 2);
-            $table->decimal('protein', 8, 2);
-            $table->decimal('carbs', 8, 2);
-            $table->decimal('fat', 8, 2);
+            $table->decimal('calories', 8, 2)->nullable();
+            $table->decimal('protein', 8, 2)->nullable();
+            $table->decimal('carbs', 8, 2)->nullable();
+            $table->decimal('fat', 8, 2)->nullable();
             $table->timestamps();
         });
     }
