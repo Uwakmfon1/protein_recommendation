@@ -17,6 +17,7 @@ namespace App\Modules\FoodNutrition\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Modules\FoodNutrition\Models\FoodNutrition;
+use App\Modules\FoodNutrition\Models\MealItem;
 class Food extends Model
 {
     protected $table = 'foods';
@@ -31,5 +32,10 @@ class Food extends Model
     public function nutrition()
     {
         return $this->hasOne(FoodNutrition::class);
+    }
+
+    public function mealItems()
+    {
+        return $this->hasMany(MealItem::class);
     }
 }
