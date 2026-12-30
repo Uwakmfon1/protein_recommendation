@@ -21,7 +21,7 @@ use App\Modules\FoodNutrition\Models\MealItem;
 
 class Meal extends Model
 {
-    protected $fillable = ['user_id','name','eaten_at'];
+    protected $fillable = ['user_id','name','eaten_at','notes'];
 
     public function mealItems()
     {
