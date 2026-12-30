@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Modules\FoodNutrition\Models;
 
 // MealItem — Which foods and quantities were in the meal?
@@ -15,14 +16,18 @@ namespace App\Modules\FoodNutrition\Models;
 // This allows one meal to contain multiple foods, and the same food to appear in many different meals.
 
 use Illuminate\Database\Eloquent\Model;
-use App\Modules\FoodNutrition\Models\Meal;
 
 class MealItem extends Model
 {
     protected $fillable = [
         'meal_id',
         'food_id',
-        'quantity'
+        'quantity',
+        'unit',
+    ];
+
+    protected $casts = [
+        'quantity' => 'decimal:2',
     ];
 
     public function meal()

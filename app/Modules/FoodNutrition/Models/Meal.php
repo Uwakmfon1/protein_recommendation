@@ -16,16 +16,26 @@ namespace App\Modules\FoodNutrition\Models;
 
 // That's where MealItem comes in.
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
-use App\Modules\FoodNutrition\Models\MealItem;
 
 class Meal extends Model
 {
-    protected $fillable = ['user_id','name','eaten_at','notes'];
+    protected $fillable = ['user_id', 'name', 'eaten_at', 'notes'];
+
+    protected $casts = [
+        'eaten_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function mealItems()
     {
         return $this->hasMany(MealItem::class);
     }
-
 }
