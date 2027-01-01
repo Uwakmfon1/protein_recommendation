@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 class CreateMealController
 {
     public function __invoke(CreateMealRequest $request, CreateMeal $action): JsonResponse
-    {
+    {        
         $meal = $action->handle(
             (int) $request->user()->id,
             $request->validated()

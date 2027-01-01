@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Meal extends Model
 {
-    protected $fillable = ['user_id', 'name', 'eaten_at', 'notes'];
+    protected $fillable = ['user_id', 'name', 'eaten_at', 'notes', 'items'];
 
     protected $casts = [
         'eaten_at' => 'datetime',
