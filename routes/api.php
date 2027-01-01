@@ -33,7 +33,7 @@ Route::delete('/food/{food}', DeleteFoodController::class);
 
 
     Route::get('/meals', FetchMealController::class);
-    Route::post('/meals', CreateMealController::class);
+    Route::post('/meal', CreateMealController::class);
     Route::match(['put', 'patch'], '/meals/{meal}', UpdateMealController::class);
     Route::delete('/meals/{meal}', DeleteMealController::class);
 
