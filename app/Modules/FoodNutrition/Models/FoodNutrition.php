@@ -42,6 +42,14 @@ class FoodNutrition extends Model
         'carbs',
         'fat'
     ];
+
+    protected $casts = [
+        'calories' => 'decimal:2',
+        'protein' => 'decimal:2',
+        'carbs' => 'decimal:2',
+        'fat' => 'decimal:2',
+    ];
+
     public function food()
     {
         return $this->belongsTo(Food::class);
